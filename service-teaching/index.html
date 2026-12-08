@@ -1,0 +1,584 @@
+
+<!DOCTYPE html>
+<html lang="en" data-default-mode="auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teaching — Bowen Deng</title>
+  <meta name="description" content="Bowen Deng — PhD Candidate at The Hong Kong Polytechnic University. Research in LLMs and LLM Agents.">
+  
+  <link rel="icon" href="/images/avatar/favicon.png">
+  <link rel="apple-touch-icon" href="/images/avatar/favicon.png">
+  
+
+  <!-- Browser-first light/dark mode detection (session override only) -->
+  <script>
+    (function() {
+      try { localStorage.removeItem('mg-theme'); } catch (e) {}
+      var saved = null;
+      try { saved = sessionStorage.getItem('mg-theme-override'); } catch (e) {}
+      var def = 'auto';
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var mode = saved || (def === 'auto' ? (prefersDark ? 'dark' : 'light') : def);
+      document.documentElement.setAttribute('data-theme', mode);
+    })();
+  </script>
+
+  <!-- Theme tokens injected from _config.monolith-glass.yml -->
+  <style>
+    :root {
+      --mg-blur: 4px;
+      --mg-sat: 145%;
+      --mg-radius: 18px;
+      --mg-pill: 999px;
+      --mg-max-w: 1100px;
+      --mg-sidebar-w: 268px;
+      --mg-hairline: 1px;
+      --mg-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "PingFang SC", "Helvetica Neue", sans-serif;
+      --mg-font-serif: "Iowan Old Style", "New York", "Georgia", "Songti SC", "Noto Serif SC", serif;
+      --mg-font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+      --mg-base-size: 15.5px;
+      --mg-nav-alpha: 0.1;
+      --mg-sidebar-alpha: 0.1;
+      --mg-card-alpha: 0.1;
+      --mg-glass-rgb: 255, 255, 255;
+      --mg-bg-opacity: 0.8;
+      --mg-bg-overlay-light: 0.2;
+      --mg-bg-overlay-dark: 0.8;
+      --mg-bg-blur: 0px;
+      --mg-bg-pos: center center;
+      --mg-bg-image: url("/images/bg.jpg");
+      --mg-bg-image-dark: url("/images/bg.jpg");
+
+      --bg: #e9ecf1;
+      --surface: rgba(255, 255, 255, 0.34);
+      --surface-strong: rgba(255, 255, 255, 0.56);
+      --line: rgba(15, 23, 42, 0.13);
+      --line-strong: rgba(15, 23, 42, 0.28);
+      --specular: rgba(255, 255, 255, 0.98);
+      --text: #0a0a0c;
+      --text-secondary: #3a3a40;
+      --text-muted: #73737c;
+      --chip-bg: rgba(15, 23, 42, 0.05);
+      --btn-bg: #0a0a0c;
+      --btn-text: #ffffff;
+      --sheen: rgba(15, 23, 42, 0.085);
+    }
+
+    html {
+      background-color: var(--bg);
+      color-scheme: light;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --mg-glass-rgb: 24, 24, 30;
+      --bg: #09090b;
+      --surface: rgba(24, 24, 30, 0.30);
+      --surface-strong: rgba(32, 32, 40, 0.48);
+      --line: rgba(255, 255, 255, 0.14);
+      --line-strong: rgba(255, 255, 255, 0.26);
+      --specular: rgba(255, 255, 255, 0.34);
+      --text: #f5f5f7;
+      --text-secondary: #c8c8d0;
+      --text-muted: #84848e;
+      --chip-bg: rgba(255, 255, 255, 0.07);
+      --btn-bg: #f5f5f7;
+      --btn-text: #09090b;
+      --sheen: rgba(255, 255, 255, 0.075);
+    }
+  </style>
+
+  <link rel="stylesheet" href="/css/monolith-glass.css">
+  
+  <link rel="stylesheet" href="/custom.css">
+  
+</head>
+<body class="page-service-teaching has-custom-bg">
+  <!-- Optical Monochrome Liquid Glass Refraction & RGB Dispersion Filters -->
+  <svg class="mg-svg-defs" width="0" height="0" aria-hidden="true">
+    <defs>
+      <filter id="mg-refract-pill" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feImage id="mgPillMap" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="dispMap"/>
+        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="19" xChannelSelector="R" yChannelSelector="G" result="dispR"/>
+        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="22" xChannelSelector="R" yChannelSelector="G" result="dispG"/>
+        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="25" xChannelSelector="R" yChannelSelector="G" result="dispB"/>
+        <feColorMatrix in="dispR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="rCh"/>
+        <feColorMatrix in="dispG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="gCh"/>
+        <feColorMatrix in="dispB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="bCh"/>
+        <feBlend in="rCh" in2="gCh" mode="screen" result="rgCh"/>
+        <feBlend in="rgCh" in2="bCh" mode="screen" result="dispersed"/>
+        <feImage id="mgPillSpec" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="specMap"/>
+        <feBlend in="dispersed" in2="specMap" mode="screen"/>
+      </filter>
+
+      <filter id="mg-refract-droplet" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feImage id="mgDropMap" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="dispMap"/>
+        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="18" xChannelSelector="R" yChannelSelector="G" result="dispR"/>
+        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="22" xChannelSelector="R" yChannelSelector="G" result="dispG"/>
+        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="26" xChannelSelector="R" yChannelSelector="G" result="dispB"/>
+        <feColorMatrix in="dispR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="rCh"/>
+        <feColorMatrix in="dispG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="gCh"/>
+        <feColorMatrix in="dispB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="bCh"/>
+        <feBlend in="rCh" in2="gCh" mode="screen" result="rgCh"/>
+        <feBlend in="rgCh" in2="bCh" mode="screen" result="dispersed"/>
+        <feImage id="mgDropSpec" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="specMap"/>
+        <feBlend in="dispersed" in2="specMap" mode="screen"/>
+      </filter>
+
+      <filter id="mg-refract-card" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+        <feImage id="mgCardMap" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="dispMap"/>
+        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="19" xChannelSelector="R" yChannelSelector="G" result="dispR"/>
+        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="22" xChannelSelector="R" yChannelSelector="G" result="dispG"/>
+        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="25" xChannelSelector="R" yChannelSelector="G" result="dispB"/>
+        <feColorMatrix in="dispR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="rCh"/>
+        <feColorMatrix in="dispG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="gCh"/>
+        <feColorMatrix in="dispB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="bCh"/>
+        <feBlend in="rCh" in2="gCh" mode="screen" result="rgCh"/>
+        <feBlend in="rgCh" in2="bCh" mode="screen" result="dispersed"/>
+        <feImage id="mgCardSpec" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="specMap"/>
+        <feBlend in="dispersed" in2="specMap" mode="screen"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="monochrome-field" aria-hidden="true">
+    
+    <div class="custom-bg-layer"></div>
+    <div class="custom-bg-scrim"></div>
+    
+    
+    <div class="sheen-arc sheen-top"></div>
+    <div class="sheen-arc sheen-mid"></div>
+    <div class="sheen-arc sheen-bottom"></div>
+    <div class="glass-beam glass-beam-a"></div>
+    <div class="glass-beam glass-beam-b"></div>
+    <div class="glass-facet glass-facet-tr"></div>
+    <div class="glass-facet glass-facet-bl"></div>
+    
+  </div>
+
+  <header class="nav-shell no-print" id="navShell">
+    <nav class="glass-nav" id="glassNav" aria-label="Primary Navigation">
+      <span class="glass-nav-bg" aria-hidden="true"></span>
+      <a class="nav-brand" href="/">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Bowen Deng</span>
+      </a>
+
+      <div class="nav-links-wrap" id="navLinksWrap">
+        <span class="nav-liquid-lens" id="navLiquidLens" aria-hidden="true"></span>
+        <ul class="nav-links">
+          
+          <li>
+            <a href="/"
+               class="nav-link"
+               >
+              <span>Home</span>
+              
+            </a>
+          </li>
+          
+          <li>
+            <a href="/education/"
+               class="nav-link"
+               >
+              <span>Education</span>
+              
+            </a>
+          </li>
+          
+          <li>
+            <a href="/publications/"
+               class="nav-link"
+               >
+              <span>Publications &amp; Projects</span>
+              
+            </a>
+          </li>
+          
+          <li>
+            <a href="/service-teaching/"
+               class="nav-link is-active"
+               >
+              <span>Teaching</span>
+              
+            </a>
+          </li>
+          
+          <li>
+            <a href="https://blog.ddwwbb.cn/"
+               class="nav-link"
+               target="_blank" rel="noopener noreferrer">
+              <span>Blog</span>
+              
+              <svg class="ext-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M5 11L11 5M6 5h5v5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+
+      <div class="nav-actions">
+        <button class="glass-icon-btn" id="themeToggle" type="button" aria-label="Toggle Light/Dark Mode" title="Toggle Light / Dark">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4.2"></circle>
+            <path d="M12 2.5v2M12 19.5v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2.5 12h2M19.5 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button class="glass-icon-btn nav-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <div class="mobile-drawer-inner glass-panel">
+        
+        <a href="/"
+           class="mobile-nav-link"
+           data-mobile-close="true">
+          <span>Home</span>
+          
+        </a>
+        
+        <a href="/education/"
+           class="mobile-nav-link"
+           data-mobile-close="true">
+          <span>Education</span>
+          
+        </a>
+        
+        <a href="/publications/"
+           class="mobile-nav-link"
+           data-mobile-close="true">
+          <span>Publications &amp; Projects</span>
+          
+        </a>
+        
+        <a href="/service-teaching/"
+           class="mobile-nav-link is-active"
+           data-mobile-close="true">
+          <span>Teaching</span>
+          
+        </a>
+        
+        <a href="https://blog.ddwwbb.cn/"
+           class="mobile-nav-link"
+           target="_blank" rel="noopener noreferrer">
+          <span>Blog</span>
+          
+          <svg class="ext-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M5 11L11 5M6 5h5v5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          
+        </a>
+        
+      </div>
+    </div>
+  </header>
+
+  <main class="site-shell no-print">
+    <!-- Persistent Left Profile Sidebar with Minimalist Contact Icons & Hover QR Popovers -->
+    <aside class="profile-sidebar glass-panel" aria-label="Profile Summary">
+      
+      <div class="sidebar-avatar-wrap">
+        <img src="/images/avatar/profile.png" alt="Bowen Deng" class="sidebar-avatar">
+      </div>
+      
+
+      <div class="sidebar-identity">
+        <h2 class="sidebar-name">Bowen Deng</h2>
+        
+        <div class="sidebar-name-zh">邓博文</div>
+        
+        
+        <div class="sidebar-role">PhD Candidate</div>
+        
+        
+        <div class="sidebar-affil">The Hong Kong Polytechnic University</div>
+        
+        
+        <div class="sidebar-location">Hong Kong SAR, China</div>
+        
+      </div>
+
+      
+      <hr class="thin-rule">
+      <div class="sidebar-block">
+        <div class="sidebar-label">Research</div>
+        <ul class="sidebar-interests">
+          
+          <li>Large Language Models</li>
+          
+          <li>LLM Agents</li>
+          
+          <li>AI Systems &amp; Robotics</li>
+          
+        </ul>
+      </div>
+      
+
+      <hr class="thin-rule">
+      <div class="sidebar-block">
+        <div class="sidebar-label">Contact</div>
+        <div class="sidebar-contact-row">
+          
+          <div class="contact-trigger has-popover">
+            <button type="button"
+                    class="contact-icon-btn contact-email"
+                    data-copy-email="2631702650@qq.com"
+                    aria-label="Email 2631702650@qq.com (Click to copy)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2.5"></rect>
+                <path d="M3.5 7l8.5 6 8.5-6"></path>
+              </svg>
+            </button>
+            <div class="contact-popover glass-panel" role="tooltip">
+              <div class="popover-title">Email</div>
+              <div class="popover-value">2631702650@qq.com</div>
+              <div class="popover-actions">
+                <button type="button" class="copy-mini-btn" data-copy-email="2631702650@qq.com">Copy</button>
+                <a href="mailto:2631702650@qq.com" class="copy-mini-btn">Mail</a>
+              </div>
+            </div>
+          </div>
+          
+
+          
+          <div class="contact-trigger has-popover">
+            <a href="https://github.com/BowenDBW"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="contact-icon-btn"
+               aria-label="GitHub @BowenDBW">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+              </svg>
+            </a>
+            <div class="contact-popover glass-panel" role="tooltip">
+              <div class="popover-title">GitHub</div>
+              <div class="popover-value">@BowenDBW</div>
+            </div>
+          </div>
+          
+
+          
+          <div class="contact-trigger has-popover">
+            <button type="button" class="contact-icon-btn contact-wechat" data-popover-toggle aria-label="WeChat QR Code" aria-expanded="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9.5 4C5.36 4 2 6.8 2 10.25c0 1.95 1.08 3.69 2.78 4.83L4 17.5l2.7-1.35c.88.24 1.82.37 2.8.37.34 0 .68-.02 1.01-.05"></path>
+                <path d="M15.5 9.5c-3.59 0-6.5 2.4-6.5 5.35 0 2.95 2.91 5.35 6.5 5.35.82 0 1.6-.12 2.32-.34L20.5 21l-.74-2.16c1.37-.96 2.24-2.38 2.24-3.99 0-2.95-2.91-5.35-6.5-5.35z"></path>
+                <circle cx="7.2" cy="9.2" r="0.7" fill="currentColor"></circle>
+                <circle cx="11.4" cy="9.2" r="0.7" fill="currentColor"></circle>
+                <circle cx="13.6" cy="14.3" r="0.65" fill="currentColor"></circle>
+                <circle cx="17.4" cy="14.3" r="0.65" fill="currentColor"></circle>
+              </svg>
+            </button>
+            <div class="contact-popover qr-popover glass-panel" role="dialog" aria-label="WeChat QR Code">
+              <div class="popover-qr-frame">
+                <img src="/images/qr/wechat.jpg" alt="WeChat QR Code" loading="lazy">
+              </div>
+              <div class="popover-caption">WeChat</div>
+            </div>
+          </div>
+          
+
+          
+          <div class="contact-trigger has-popover">
+            <button type="button" class="contact-icon-btn contact-qq" data-popover-toggle aria-label="QQ QR Code" aria-expanded="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3.5c-3.1 0-5.2 2.4-5.2 5.7 0 .9-.05 1.8-.35 2.6-.75 1.4-1.7 3-1.45 4.2.15.7.95.4 1.65-.45.28 1.2 1.15 2.3 2.55 2.85-.85.42-1.4.92-1.4 1.45 0 .8 1.6 1.15 4.2 1.15s4.2-.35 4.2-1.15c0-.53-.55-1.03-1.4-1.45 1.4-.55 2.27-1.65 2.55-2.85.7.85 1.5 1.15 1.65.45.25-1.2-.7-2.8-1.45-4.2-.3-.8-.35-1.7-.35-2.6 0-3.3-2.1-5.7-5.2-5.7z"></path>
+                <circle cx="10.2" cy="8.7" r="0.65" fill="currentColor"></circle>
+                <circle cx="13.8" cy="8.7" r="0.65" fill="currentColor"></circle>
+              </svg>
+            </button>
+            <div class="contact-popover qr-popover glass-panel" role="dialog" aria-label="QQ QR Code">
+              <div class="popover-qr-frame">
+                <img src="/images/qr/qq.jpg" alt="QQ QR Code" loading="lazy">
+              </div>
+              <div class="popover-caption">QQ · 2631702650</div>
+            </div>
+          </div>
+          
+        </div>
+        <div class="copy-toast" id="sidebarCopyToast" aria-live="polite"></div>
+      </div>
+
+      <hr class="thin-rule">
+      <div class="sidebar-block sidebar-cv-block">
+        <button type="button" class="solid-btn sidebar-cv-btn" id="openPdfModalBtn" title="Customize &amp; Export Academic CV (PDF)">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M5.5 2.5h6l4 4v11a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1v-14a1 1 0 0 1 1-1z" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M11.5 2.5v4h4M7.5 10.5h5M7.5 13.5h5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>CV</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Right Content Column -->
+    <div class="content-column" id="contentColumn">
+      
+
+<article class="cv-document content-surface glass-panel">
+  
+
+  
+  <section class="cv-part" id="cv-teaching">
+    
+    <h1 class="cv-heading">Teaching</h1>
+    
+    <ul class="clean-list">
+      
+      <li>
+        <div class="line-between">
+          <div>
+            <div class="item-title">
+              
+              Teaching Assistant, COMP 5423: Natural Language Processing
+              
+            </div>
+            <div class="item-sub">The Hong Kong Polytechnic University</div>
+            
+          </div>
+          <span class="mono-date">Fall 2026</span>
+        </div>
+        
+      </li>
+      
+    </ul>
+  </section>
+  
+
+  
+</article>
+
+    </div>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="footer-rule"></div>
+    <div class="footer-row">
+      <div class="footer-left">
+        <span>&copy; 2020–2026 Bowen Deng</span>
+        
+        <span class="footer-sep">/</span>
+        <span>Hong Kong</span>
+        
+      </div>
+      <div class="footer-right">
+        <a href="/" class="footer-link">Home</a>
+        <span class="footer-sep">/</span>
+        <a href="/education/" class="footer-link">Education</a>
+        <span class="footer-sep">/</span>
+        <a href="/publications/" class="footer-link">Publications &amp; Projects</a>
+        <span class="footer-sep">/</span>
+        <a href="/service-teaching/" class="footer-link">Teaching</a>
+        
+        <span class="footer-sep">/</span>
+        <a href="https://blog.ddwwbb.cn/" target="_blank" rel="noopener noreferrer" class="footer-link">Blog</a>
+        
+      </div>
+    </div>
+  </footer>
+
+  
+
+<!-- JSON payload for Browser-Compiled CV PDF Exporter -->
+<script type="application/json" id="cvExportPayload">{"header":{"name":"Bowen Deng","name_zh":"邓博文","role":"PhD Candidate","affiliation":"The Hong Kong Polytechnic University","email":"bo-wen.deng@connect.polyu.hk","website":"https://www.ddwwbb.cn","location":"Hong Kong SAR, China","bio":"A First year PhD. Candidate at The Hong Kong Polytechnical University"},"education":[{"id":"edu-0","degree":"PhD Candidate","school":"The Hong Kong Polytechnic University","dept":"Department of Computing","period":"Sep. 2026 – Present","supervisorHtml":"<a href=\"https://www4.comp.polyu.edu.hk/~csyqzheng/\" target=\"_blank\" rel=\"noopener noreferrer\">Yuanqing Zheng</a>","supervisorRaw":"[Yuanqing Zheng](https://www4.comp.polyu.edu.hk/~csyqzheng/)","detailsHtml":"","logo":"/images/logos/polyu.jpg"},{"id":"edu-1","degree":"Research Assistant","school":"City University of Hong Kong","dept":"School of System Engineering","period":"Dec. 2024 – Aug. 2026","supervisorHtml":"<a href=\"https://shq-ml.github.io/\" target=\"_blank\" rel=\"noopener noreferrer\">Shuang Qiu</a>","supervisorRaw":"[Shuang Qiu](https://shq-ml.github.io/)","detailsHtml":"","logo":"/images/logos/cityu.png"},{"id":"edu-2","degree":"MSc","school":"City University of Hong Kong","dept":"School of Computing","period":"Sep. 2024 – Oct. 2025","supervisorHtml":"","supervisorRaw":"","detailsHtml":"Graduated with Distinction","logo":"/images/logos/cityu.png"},{"id":"edu-3","degree":"BEng","school":"Northwestern Polytechnical University","dept":"School of Software","period":"Aug. 2020 – Jun. 2024","supervisorHtml":"","supervisorRaw":"","detailsHtml":"","logo":"/images/logos/nwpu.jpg"}],"honors":[{"id":"hon-0","textHtml":"Graduate with Distinction, City University of Hong Kong","textRaw":"Graduate with Distinction, City University of Hong Kong","date":"Oct. 2025"},{"id":"hon-1","textHtml":"First Class Scholarship (Rank &lt; 5%), Northwestern Polytechnical University","textRaw":"First Class Scholarship (Rank < 5%), Northwestern Polytechnical University","date":"Nov. 2023"}],"publications":[{"id":"pub-0","title":"Manuscript Under Review (Title TBD)","authorsHtml":"<strong>Bowen Deng</strong>, et al.","venue":"Submitted for Peer Review","year":"2026","status":"Under Review","url":"","links":{}}],"internships":[{"id":"int-0","organization":"Huawei Technologies Co., Ltd.","role":"Industry Collaboration","dept":"2012 Laboratories","period":"Jul. 2025 - Aug. 2026","descriptionHtml":"","logo":"/images/logos/huawei.jpg","url":"","links":{}}],"services":[],"teaching":[{"id":"tch-0","role":"Teaching Assistant","course":"COMP 5423: Natural Language Processing","institution":"The Hong Kong Polytechnic University","period":"Fall 2026","descriptionHtml":"","url":"","links":{}}],"prizes":[{"id":"prz-0","textHtml":"National-level 1st Prize of the 24th National Robot Championship, 11v11 Simulation Football Match","textRaw":"National-level 1st Prize of the 24th National Robot Championship, 11v11 Simulation Football Match","date":"Dec. 2023"},{"id":"prz-1","textHtml":"National-level 1st Prize of the 12th National Ocean Vehicle Design and Production Competition","textRaw":"National-level 1st Prize of the 12th National Ocean Vehicle Design and Production Competition","date":"Dec. 2023"},{"id":"prz-2","textHtml":"National-level 1st Prize of the 23rd China Robot Championships","textRaw":"National-level 1st Prize of the 23rd China Robot Championships","date":"Oct. 2021"},{"id":"prz-3","textHtml":"National-level 2nd Prize of RoboCup China Open Competition","textRaw":"National-level 2nd Prize of RoboCup China Open Competition","date":"Apr. 2022"},{"id":"prz-4","textHtml":"National-level 2nd Prize of the 23rd China Robot and Artificial Intelligence Competition","textRaw":"National-level 2nd Prize of the 23rd China Robot and Artificial Intelligence Competition","date":"Dec. 2021"},{"id":"prz-5","textHtml":"International 3rd Level Prize of RoboMaster University AI Challenge","textRaw":"International 3rd Level Prize of RoboMaster University AI Challenge","date":"May 2022"},{"id":"prz-6","textHtml":"Shaanxi Provincial-level 2nd Prize of 2022 WeChat Mini Program Application Development Competition","textRaw":"Shaanxi Provincial-level 2nd Prize of 2022 WeChat Mini Program Application Development Competition","date":"2022"},{"id":"prz-7","textHtml":"Shaanxi Provincial-level 2nd Prize of the 25th China Robot &amp; Artificial Intelligence Competition","textRaw":"Shaanxi Provincial-level 2nd Prize of the 25th China Robot & Artificial Intelligence Competition","date":"Jun. 2023"},{"id":"prz-8","textHtml":"School-level 2nd Prize of 2023 NWPU Students Experimental Skills Competition","textRaw":"School-level 2nd Prize of 2023 NWPU Students Experimental Skills Competition","date":"May 2023"},{"id":"prz-9","textHtml":"School-level 2nd Prize of the 21st \"Sanhang Cup\" Science and Technology Competition, NWPU","textRaw":"School-level 2nd Prize of the 21st \"Sanhang Cup\" Science and Technology Competition, NWPU","date":"Apr. 2023"},{"id":"prz-10","textHtml":"School-level 2nd Prize of the 20th \"Sanhang Cup\" Science and Technology Competition, NWPU","textRaw":"School-level 2nd Prize of the 20th \"Sanhang Cup\" Science and Technology Competition, NWPU","date":"Apr. 2022"},{"id":"prz-11","textHtml":"National-level Excellent Project of 2021 University Students Innovative Entrepreneurial Training Plan Program","textRaw":"National-level Excellent Project of 2021 University Students Innovative Entrepreneurial Training Plan Program","date":"May 2022"},{"id":"prz-12","textHtml":"Shaanxi Provincial-level Excellent Project of 2022 University Students Innovative Entrepreneurial Training Plan","textRaw":"Shaanxi Provincial-level Excellent Project of 2022 University Students Innovative Entrepreneurial Training Plan","date":"Sep. 2023"}],"projects":[{"id":"prj-0","title":"Non-tobacco Substance Detection System Based on Hyperspectral Imaging","period":"Jan. 2024 - Jun. 2024","overviewHtml":"Bachelor's Thesis. Developed an AI-driven hyperspectral imaging impurity detection system to distinguish non-tobacco materials with similar visible colors.","url":"","links":{}},{"id":"prj-1","title":"A Control System for CVD Machine in a Chemical Lab","period":"May 2022 - Jan. 2023","overviewHtml":"Undergraduate Innovation and Entrepreneurship Training Program. Built multi-device TCP communication and control UI for experimental CVD equipment at the National Key Laboratory of Ultra-High Temperature Structural Composites.","url":"","links":{}}]}</script>
+
+<!-- Interactive Browser-Compiled CV PDF Builder Modal -->
+<div class="pdf-modal no-print" id="cvPdfModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Compile and Export CV PDF">
+  <div class="pdf-modal-backdrop" data-modal-close></div>
+  <div class="pdf-modal-window glass-panel">
+    <header class="pdf-modal-header">
+      <div>
+        <div class="mono-kicker">WEB CV COMPILER</div>
+        <h2 class="pdf-modal-title">Customize &amp; Export PDF</h2>
+      </div>
+      <div class="pdf-modal-head-actions">
+        <button type="button" class="outline-btn btn-sm" id="presetAcademicBtn">Academic Core</button>
+        <button type="button" class="outline-btn btn-sm" id="presetAllBtn">Select All</button>
+        <button type="button" class="glass-icon-btn" data-modal-close aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="pdf-modal-body">
+      <aside class="pdf-controls-pane">
+        <div class="pdf-options-box">
+          <div class="pdf-group-label">Document Options</div>
+          <label class="check-row">
+            <input type="checkbox" id="optIncludeBio" checked>
+            <span>Include Research Summary</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="optIncludeLogos" checked>
+            <span>Include School &amp; Company Logos</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="optCompact">
+            <span>Compact 1-Page Spacing</span>
+          </label>
+        </div>
+
+        <div class="pdf-sections-tree" id="pdfSectionsTree"></div>
+      </aside>
+
+      <section class="pdf-preview-pane">
+        <div class="preview-bar">
+          <span class="mono-kicker">LIVE A4 PREVIEW</span>
+          <span class="preview-hint">Vector text · Clickable links · Browser compiled</span>
+        </div>
+        <div class="a4-viewport">
+          <div class="a4-sheet" id="cvLivePreview"></div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="pdf-modal-footer">
+      <p class="pdf-tip">提示：点击导出后在打印窗口选择「另存为 PDF / Save as PDF」并取消勾选「页眉和页脚」，即可生成高清矢量学术简历。</p>
+      <div class="pdf-footer-actions">
+        <button type="button" class="outline-btn" data-modal-close>Cancel</button>
+        <button type="button" class="solid-btn" id="compilePrintPdfBtn">Compile &amp; Save PDF</button>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- Lightbox for Publication & Project Figures -->
+<div class="img-modal no-print" id="pubImgModal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="img-modal-backdrop" data-img-close></div>
+  <div class="img-modal-box glass-panel">
+    <div class="img-modal-bar">
+      <span id="pubImgTitle" class="img-modal-title"></span>
+      <button type="button" class="glass-icon-btn" data-img-close aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <img id="pubImgEl" src="" alt="">
+  </div>
+</div>
+
+
+  <!-- Dedicated Print-Only Container for Compiled Academic CV PDF -->
+  <div id="cvPrintDocument" class="print-only" aria-hidden="true"></div>
+
+  <script src="/js/monolith-glass.js"></script>
+</body>
+</html>
